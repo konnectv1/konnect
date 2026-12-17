@@ -22,15 +22,14 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install and Build
+      - name: Compile TypeScript
         run: |
-          npm install --legacy-peer-deps
-          npm run build
+          npx -p typescript tsc *.ts --target es6
 
       - name: Upload site files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: .
 
       - name: Deploy to GitHub Pages
         id: deployment
