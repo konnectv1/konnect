@@ -1,0 +1,6 @@
+{
+  "name": "Konnect — Nejashi Academy",
+  "description": "High school academic, focus, community, and competitive learning platform for Nejashi Academy (Grades 9–12).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

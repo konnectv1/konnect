@@ -1,0 +1,238 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "High school student, teacher, or admin profile in Nejashi Academy.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "studentId": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "adminLevel": { "type": "string", "enum": ["none", "moderator", "calendar_admin", "super_admin"] },
+        "grade": { "type": "string", "enum": ["9", "10", "11", "12", "Faculty"] },
+        "section": { "type": "string", "enum": ["A", "B", "C", "All"] },
+        "xp": { "type": "number" },
+        "focusMinutes": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "grade", "section", "active"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII and user UI preferences.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "mustChangePassword": { "type": "boolean" },
+        "themePreference": { "type": "string", "enum": ["light", "dark"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "School, grade, or section announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "category": { "type": "string", "enum": ["Academic", "General", "Exam", "Club", "Urgent"] },
+        "targetGrade": { "type": "string", "enum": ["All", "9", "10", "11", "12"] },
+        "targetSection": { "type": "string", "enum": ["All", "A", "B", "C"] },
+        "urgent": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "targetGrade", "targetSection", "urgent", "archived", "authorId"]
+    },
+    "ResourceItem": {
+      "title": "ResourceItem",
+      "description": "Uploaded study material organized by grade, section, and subject.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "grade": { "type": "string", "enum": ["All", "9", "10", "11", "12"] },
+        "section": { "type": "string", "enum": ["All", "A", "B", "C"] },
+        "classification": { "type": "string", "enum": ["Lecture Notes", "Worksheet", "Exam Prep", "Syllabus", "Lab Guide"] },
+        "fileName": { "type": "string", "maxLength": 160 },
+        "fileSizeLabel": { "type": "string", "maxLength": 32 },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "downloads": { "type": "number" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "grade", "section", "classification", "authorId", "archived"]
+    },
+    "AssignmentTask": {
+      "title": "AssignmentTask",
+      "description": "Teacher-created assignment, test, or homework.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "enum": ["Assignment", "Test", "Homework"] },
+        "grade": { "type": "string", "enum": ["9", "10", "11", "12"] },
+        "section": { "type": "string", "enum": ["All", "A", "B", "C"] },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "cancelled": { "type": "boolean" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "type", "grade", "section", "dueDate", "cancelled", "authorId"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Academic calendar event or student personal event.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "eventScope": { "type": "string", "enum": ["academic", "personal"] },
+        "date": { "type": "string", "maxLength": 32 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "eventScope", "date", "ownerId"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Text-based class, section, or club discussion post.",
+      "type": "object",
+      "properties": {
+        "communityId": { "type": "string", "maxLength": 64 },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "pinned": { "type": "boolean" },
+        "edited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["communityId", "authorId", "authorName", "title", "body"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Completed individual or room focus timer session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "taskTitle": { "type": "string", "maxLength": 160 },
+        "durationMinutes": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "durationMinutes", "completedAt"]
+    },
+    "GameScore": {
+      "title": "GameScore",
+      "description": "Saved Game Hub score and XP record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "game": { "type": "string", "enum": ["fast_math", "sudoku", "logic_puzzles", "trivia", "chess"] },
+        "score": { "type": "number" },
+        "xpEarned": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "game", "score", "xpEarned"]
+    },
+    "BoastItem": {
+      "title": "BoastItem",
+      "description": "Optional achievement boast shared on the dashboard feed.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 100 },
+        "sourceType": { "type": "string", "enum": ["focus", "game", "achievement"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "metricLabel": { "type": "string", "maxLength": 80 },
+        "cheersCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "sourceType", "title", "metricLabel"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Peer friend connection request without direct messaging.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "status"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Central deduplicated in-app notification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dedupeKey": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dedupeKey", "title", "read"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User role, grade, section, and academic stats."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII and preferences readable only by the owner or super admin."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "School and section announcements."
+    },
+    "/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/ResourceItem" },
+      "description": "Educational files and study guides."
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/AssignmentTask" },
+      "description": "Teacher assignments, tests, and homework."
+    },
+    "/calendarEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/CalendarEvent" },
+      "description": "Academic and personal calendar entries."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Class and club discussions."
+    },
+    "/focusSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "Individual focus session completions."
+    },
+    "/gameScores/{scoreId}": {
+      "schema": { "$ref": "#/entities/GameScore" },
+      "description": "Game hub scores and XP."
+    },
+    "/boasts/{boastId}": {
+      "schema": { "$ref": "#/entities/BoastItem" },
+      "description": "Optional achievement boasts."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Student friend list requests."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Deduplicated user notifications."
+    }
+  }
+}
